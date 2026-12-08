@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "forge-learning-academy",
   "title": "Forge learning library",
-  "fetchedAt": "2026-12-07T14:00:27.195Z",
-  "attemptedAt": "2026-12-07T14:00:06.331Z",
+  "fetchedAt": "2026-12-08T14:48:02.946Z",
+  "attemptedAt": "2026-12-08T14:47:42.852Z",
   "status": "live",
   "errors": [],
   "excludedSeeds": [],
@@ -42,21 +42,21 @@
         "react",
         "teachers"
       ],
-      "stars": 460014,
-      "forks": 47388,
-      "pushedAt": "2026-12-07T04:19:57.000Z",
+      "stars": 460060,
+      "forks": 47392,
+      "pushedAt": "2026-12-08T12:40:42.000Z",
       "license": "BSD-3-Clause",
       "category": "programming",
       "sourceQuery": "repo:freeCodeCamp/freeCodeCamp",
-      "fetchedAt": "2026-12-07T14:00:11.410Z",
+      "fetchedAt": "2026-12-08T14:47:47.410Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code",
         "repo:freeCodeCamp/freeCodeCamp"
       ],
-      "score": 68.3,
-      "reason": "Programming foundations resource; 460014 GitHub stars."
+      "score": 68.31,
+      "reason": "Programming foundations resource; 460060 GitHub stars."
     },
     {
       "id": 112507086,
@@ -78,20 +78,20 @@
         "programming",
         "snippets"
       ],
-      "stars": 129681,
-      "forks": 12503,
+      "stars": 129699,
+      "forks": 12506,
       "pushedAt": "2026-12-05T17:49:28.000Z",
       "license": "CC-BY-4.0",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 65.51,
-      "reason": "Programming foundations resource; 129681 GitHub stars."
+      "score": 65.49,
+      "reason": "Programming foundations resource; 129699 GitHub stars."
     },
     {
       "id": 14440270,
@@ -113,20 +113,20 @@
         "training-materials",
         "training-providers"
       ],
-      "stars": 184835,
-      "forks": 33277,
+      "stars": 184851,
+      "forks": 33280,
       "pushedAt": "2026-10-31T16:14:40.000Z",
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 65.42,
-      "reason": "Programming foundations resource; 184835 GitHub stars."
+      "score": 65.39,
+      "reason": "Programming foundations resource; 184851 GitHub stars."
     },
     {
       "id": 260800773,
@@ -147,20 +147,20 @@
         "python3",
         "study"
       ],
-      "stars": 6000,
+      "stars": 6001,
       "forks": 597,
       "pushedAt": "2026-12-04T05:26:07.000Z",
       "license": "MIT",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 58.8,
-      "reason": "Programming foundations resource; 6000 GitHub stars."
+      "score": 58.77,
+      "reason": "Programming foundations resource; 6001 GitHub stars."
     },
     {
       "id": 21016984,
@@ -184,13 +184,13 @@
       "license": "Apache-2.0",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 54.91,
+      "score": 54.89,
       "reason": "Programming foundations resource; 1274 GitHub stars."
     },
     {
@@ -226,13 +226,13 @@
       "license": "GPL-3.0",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 54.67,
+      "score": 54.64,
       "reason": "Programming foundations resource; 862 GitHub stars."
     },
     {
@@ -247,18 +247,18 @@
         "programming-fundamentals"
       ],
       "stars": 635,
-      "forks": 76,
+      "forks": 77,
       "pushedAt": "2026-12-06T13:42:18.000Z",
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 53.99,
+      "score": 53.96,
       "reason": "Programming foundations resource; 635 GitHub stars."
     },
     {
@@ -270,20 +270,20 @@
         "hacktoberfest",
         "learn-to-code"
       ],
-      "stars": 557,
+      "stars": 558,
       "forks": 99,
-      "pushedAt": "2026-12-04T17:44:56.000Z",
+      "pushedAt": "2026-12-07T18:54:02.000Z",
       "license": "AGPL-3.0",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 53.66,
-      "reason": "Programming foundations resource; 557 GitHub stars."
+      "score": 53.71,
+      "reason": "Programming foundations resource; 558 GitHub stars."
     },
     {
       "id": 677773874,
@@ -315,13 +315,13 @@
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 53.44,
+      "score": 53.43,
       "reason": "Programming foundations resource; 1885 GitHub stars."
     },
     {
@@ -354,13 +354,13 @@
       "license": "Apache-2.0",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 53.03,
+      "score": 53.02,
       "reason": "Programming foundations resource; 1045 GitHub stars."
     },
     {
@@ -383,7 +383,7 @@
       "license": null,
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
@@ -414,13 +414,13 @@
       "license": "MIT",
       "category": "programming",
       "sourceQuery": "topic:learn-to-code",
-      "fetchedAt": "2026-12-07T14:00:08.899Z",
+      "fetchedAt": "2026-12-08T14:47:44.997Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:learn-to-code"
       ],
-      "score": 50.07,
+      "score": 50.06,
       "reason": "Programming foundations resource; 938 GitHub stars."
     },
     {
@@ -448,20 +448,20 @@
         "software-architect-roadmap",
         "vue-roadmap"
       ],
-      "stars": 373433,
-      "forks": 45776,
+      "stars": 373530,
+      "forks": 45779,
       "pushedAt": "2026-12-04T17:50:01.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 77.78,
-      "reason": "Computer science pathways resource; 373433 GitHub stars."
+      "score": 77.76,
+      "reason": "Computer science pathways resource; 373530 GitHub stars."
     },
     {
       "id": 60493101,
@@ -482,20 +482,20 @@
         "software-engineering",
         "study-plan"
       ],
-      "stars": 365450,
-      "forks": 85358,
+      "stars": 365519,
+      "forks": 85360,
       "pushedAt": "2026-11-07T16:03:02.000Z",
       "license": "CC-BY-SA-4.0",
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 77.06,
-      "reason": "Computer science pathways resource; 365450 GitHub stars."
+      "score": 77.03,
+      "reason": "Computer science pathways resource; 365519 GitHub stars."
     },
     {
       "id": 121395510,
@@ -512,20 +512,20 @@
         "python",
         "system-design"
       ],
-      "stars": 186670,
-      "forks": 50546,
+      "stars": 186682,
+      "forks": 50548,
       "pushedAt": "2026-11-27T19:44:25.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 76.09,
-      "reason": "Computer science pathways resource; 186670 GitHub stars."
+      "score": 76.07,
+      "reason": "Computer science pathways resource; 186682 GitHub stars."
     },
     {
       "id": 19415064,
@@ -538,21 +538,21 @@
         "courses",
         "curriculum"
       ],
-      "stars": 212332,
-      "forks": 26349,
+      "stars": 212384,
+      "forks": 26356,
       "pushedAt": "2026-11-09T06:27:27.000Z",
       "license": "MIT",
       "category": "cs",
       "sourceQuery": "repo:ossu/computer-science",
-      "fetchedAt": "2026-12-07T14:00:24.824Z",
+      "fetchedAt": "2026-12-08T14:48:00.515Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science",
         "repo:ossu/computer-science"
       ],
-      "score": 75.92,
-      "reason": "Computer science pathways resource; 212332 GitHub stars."
+      "score": 75.89,
+      "reason": "Computer science pathways resource; 212384 GitHub stars."
     },
     {
       "id": 15204860,
@@ -568,20 +568,20 @@
         "read-papers",
         "theory"
       ],
-      "stars": 112178,
-      "forks": 6485,
+      "stars": 112208,
+      "forks": 6483,
       "pushedAt": "2026-12-06T20:15:43.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 75.23,
-      "reason": "Computer science pathways resource; 112178 GitHub stars."
+      "score": 75.2,
+      "reason": "Computer science pathways resource; 112208 GitHub stars."
     },
     {
       "id": 71583602,
@@ -608,20 +608,20 @@
         "systems",
         "web-development"
       ],
-      "stars": 85135,
+      "stars": 85144,
       "forks": 11681,
       "pushedAt": "2026-12-07T05:13:23.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 74.64,
-      "reason": "Computer science pathways resource; 85135 GitHub stars."
+      "score": 74.61,
+      "reason": "Computer science pathways resource; 85144 GitHub stars."
     },
     {
       "id": 241576270,
@@ -638,20 +638,20 @@
         "kmp",
         "leetcode"
       ],
-      "stars": 136127,
-      "forks": 23483,
+      "stars": 136131,
+      "forks": 23484,
       "pushedAt": "2026-10-18T11:43:51.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 74.46,
-      "reason": "Computer science pathways resource; 136127 GitHub stars."
+      "score": 74.44,
+      "reason": "Computer science pathways resource; 136131 GitHub stars."
     },
     {
       "id": 126577260,
@@ -668,20 +668,20 @@
         "javascript",
         "javascript-algorithms"
       ],
-      "stars": 196755,
-      "forks": 30949,
+      "stars": 196768,
+      "forks": 30951,
       "pushedAt": "2026-07-26T02:43:08.000Z",
       "license": "MIT",
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 73.78,
-      "reason": "Computer science pathways resource; 196755 GitHub stars."
+      "score": 73.76,
+      "reason": "Computer science pathways resource; 196768 GitHub stars."
     },
     {
       "id": 127407957,
@@ -704,20 +704,20 @@
         "python",
         "tree"
       ],
-      "stars": 55694,
+      "stars": 55695,
       "forks": 9319,
       "pushedAt": "2026-11-26T14:31:32.000Z",
       "license": null,
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 73.44,
-      "reason": "Computer science pathways resource; 55694 GitHub stars."
+      "score": 73.41,
+      "reason": "Computer science pathways resource; 55695 GitHub stars."
     },
     {
       "id": 45723377,
@@ -740,18 +740,18 @@
         "software-engineering"
       ],
       "stars": 51721,
-      "forks": 4035,
+      "forks": 4036,
       "pushedAt": "2026-11-25T10:22:23.000Z",
       "license": "MIT",
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 73.25,
+      "score": 73.22,
       "reason": "Computer science pathways resource; 51721 GitHub stars."
     },
     {
@@ -771,20 +771,20 @@
         "scalability",
         "system-design"
       ],
-      "stars": 43791,
-      "forks": 9013,
+      "stars": 43817,
+      "forks": 9015,
       "pushedAt": "2026-12-05T13:09:00.000Z",
       "license": "GPL-3.0",
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 73.15,
-      "reason": "Computer science pathways resource; 43791 GitHub stars."
+      "score": 73.12,
+      "reason": "Computer science pathways resource; 43817 GitHub stars."
     },
     {
       "id": 63477612,
@@ -809,20 +809,20 @@
         "search",
         "sort"
       ],
-      "stars": 34953,
-      "forks": 7927,
+      "stars": 34954,
+      "forks": 7931,
       "pushedAt": "2026-12-05T15:22:25.000Z",
       "license": "MIT",
       "category": "cs",
       "sourceQuery": "topic:computer-science",
-      "fetchedAt": "2026-12-07T14:00:22.399Z",
+      "fetchedAt": "2026-12-08T14:47:58.126Z",
       "provenance": "github",
       "stale": false,
       "sourceQueries": [
         "topic:computer-science"
       ],
-      "score": 72.66,
-      "reason": "Computer science pathways resource; 34953 GitHub stars."
+      "score": 72.64,
+      "reason": "Computer science pathways resource; 34954 GitHub stars."
     }
   ]
 }
