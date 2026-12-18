@@ -93,7 +93,11 @@ export default function WorldMap({
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
 
-    const renderer = createArchipelagoRenderer(canvas);
+    let disposed = false;
+    let inView = true;
+    let contextLost = false;
+    const visible = () => !disposed && inView && !contextLost && !canvas.ownerDocument?.hidden;
+    let renderer = createArchipelagoRenderer(canvas);
     rendererRef.current = renderer;
     setRendererMode(renderer.mode);
 
@@ -124,6 +128,7 @@ export default function WorldMap({
 
     const tick = (nowMs: number) => {
       frameIdRef.current = 0;
+      if (!visible()) return;
       const latest = stateRef.current;
       const dt = lastFrameMsRef.current ? clamp((nowMs - lastFrameMsRef.current) / 1000, 0, 0.05) : 1 / 60;
       lastFrameMsRef.current = nowMs;
@@ -136,7 +141,7 @@ export default function WorldMap({
         currentCamRef.current,
         goalCamRef.current,
         dt,
-        reducedMotion || Boolean(dragRef.current),
+        latest.motionPaused || Boolean(dragRef.current),
       );
       currentCamRef.current = fly.camera;
 
@@ -159,15 +164,54 @@ export default function WorldMap({
     };
 
     const schedule = () => {
-      if (typeof requestAnimationFrame !== 'function') return;
+      if (!visible() || typeof requestAnimationFrame !== 'function') return;
       if (!frameIdRef.current) {
         frameIdRef.current = requestAnimationFrame(tick);
       }
     };
     scheduleDrawRef.current = schedule;
 
+    const suspend = () => {
+      if (frameIdRef.current) cancelAnimationFrame(frameIdRef.current);
+      frameIdRef.current = 0;
+      lastFrameMsRef.current = 0;
+    };
+    const syncVisibility = () => {
+      if (visible()) schedule();
+      else suspend();
+    };
+    const observer = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(entries => {
+          inView = entries.at(-1)?.isIntersecting ?? false;
+          syncVisibility();
+        })
+      : null;
+    observer?.observe(wrap);
+    canvas.ownerDocument?.addEventListener('visibilitychange', syncVisibility);
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      suspend();
+      // All GL objects become invalid. Release the renderer before the context
+      // returns so its old buffers cannot be used with the restored context.
+      renderer.dispose();
+      rendererRef.current = null;
+    };
+    const onRestored = () => {
+      if (!contextLost || disposed) return;
+      renderer = createArchipelagoRenderer(canvas);
+      rendererRef.current = renderer;
+      setRendererMode(renderer.mode);
+      contextLost = false;
+      resize();
+      schedule();
+    };
+    canvas.addEventListener?.('webglcontextlost', onLost);
+    canvas.addEventListener?.('webglcontextrestored', onRestored);
+
     const ro = typeof ResizeObserver !== 'undefined'
       ? new ResizeObserver(() => {
+          if (disposed || contextLost) return;
           resize();
           schedule();
         })
@@ -177,15 +221,17 @@ export default function WorldMap({
 
     return () => {
       scheduleDrawRef.current = () => {};
+      disposed = true;
       ro?.disconnect();
-      if (frameIdRef.current && typeof cancelAnimationFrame === 'function') {
-        cancelAnimationFrame(frameIdRef.current);
-      }
-      frameIdRef.current = 0;
-      renderer.dispose();
+      observer?.disconnect();
+      canvas.ownerDocument?.removeEventListener('visibilitychange', syncVisibility);
+      canvas.removeEventListener?.('webglcontextlost', onLost);
+      canvas.removeEventListener?.('webglcontextrestored', onRestored);
+      suspend();
+      if (!contextLost) renderer.dispose();
       rendererRef.current = null;
     };
-  }, [reducedMotion]);
+  }, []);
 
   // Re-kick animation loop when pause/selection/completed/phases change
   useEffect(() => {
@@ -229,6 +275,7 @@ export default function WorldMap({
         tabIndex={0}
         aria-label="Interactive three-dimensional curriculum islands. Drag to rotate, use arrow keys to orbit, or use buttons to zoom."
         onPointerDown={e => {
+          if (dragRef.current || e.button !== 0) return;
           dragRef.current = {
             pointerId: e.pointerId,
             startX: e.clientX,
@@ -241,7 +288,7 @@ export default function WorldMap({
         }}
         onPointerMove={e => {
           const d = dragRef.current;
-          if (!d) return;
+          if (!d || d.pointerId !== e.pointerId) return;
           const dx = e.clientX - d.startX;
           const dy = e.clientY - d.startY;
           if (Math.hypot(dx, dy) > 4) d.moved = true;
@@ -256,6 +303,7 @@ export default function WorldMap({
         }}
         onPointerUp={e => {
           const d = dragRef.current;
+          if (!d || d.pointerId !== e.pointerId) return;
           dragRef.current = null;
           if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
             e.currentTarget.releasePointerCapture(e.pointerId);
@@ -277,10 +325,14 @@ export default function WorldMap({
             if (picked >= 0 && picked < phases.length) onSelect(picked);
           }
         }}
-        onPointerCancel={() => {
-          dragRef.current = null;
+        onPointerCancel={e => {
+          if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null;
+        }}
+        onLostPointerCapture={e => {
+          if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null;
         }}
         onKeyDown={e => {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
           let handled = true;
           if (e.key === 'ArrowLeft') {
             goalCamRef.current = clampCamera({ ...goalCamRef.current, yaw: goalCamRef.current.yaw - 0.14 });
@@ -291,12 +343,15 @@ export default function WorldMap({
           } else if (e.key === 'ArrowDown') {
             goalCamRef.current = clampCamera({ ...goalCamRef.current, pitch: goalCamRef.current.pitch - 0.08 });
           } else if (e.key === '+' || e.key === '=') {
+            e.preventDefault();
             applyZoom(0.1);
             return;
           } else if (e.key === '-' || e.key === '_') {
+            e.preventDefault();
             applyZoom(-0.1);
             return;
           } else if (e.key === '0' || e.key.toLowerCase() === 'r') {
+            e.preventDefault();
             resetView();
             return;
           } else if (e.key === ' ' || e.key.toLowerCase() === 'p') {

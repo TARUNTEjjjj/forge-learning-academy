@@ -57,6 +57,9 @@ test("a changed, truncated or failed runtime file is never used, and the next ru
   await assert.rejects(loadPythonRuntime(BASE), /python_stdlib\.zip did not match the pinned Python 314\.0\.1 runtime/);
   mode = "truncated";
   await assert.rejects(loadPythonRuntime(BASE), /python_stdlib\.zip did not match/);
+  const retries = requests.slice(manifest.files.length);
+  assert.deepEqual(retries.filter(r => r.init.cache === "reload").map(r => r.url),
+    [BASE + "python_stdlib.zip"], "only the damaged immutable response bypasses the cache on retry");
   mode = "missing";
   await assert.rejects(loadPythonRuntime(BASE), /python_stdlib\.zip returned HTTP 404/);
   mode = "intact";

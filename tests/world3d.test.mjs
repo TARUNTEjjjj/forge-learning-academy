@@ -446,3 +446,47 @@ test("WorldMap component renders 10 accessible islands, zoom/reset/pause control
     globalThis.window = savedWindow;
   }
 });
+
+test("WorldMap suspends offscreen and only reschedules one frame when visible again", async () => {
+  const WorldMap = await loadWorldMapComponent();
+  const saved = new Map();
+  const replace = (key, value) => {
+    saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+    globalThis[key] = value;
+  };
+  const frames = new Map();
+  let next = 0;
+  let visibility;
+  let disconnected = false;
+  replace("IntersectionObserver", class {
+    constructor(fn) { visibility = fn; }
+    observe() {}
+    disconnect() { disconnected = true; }
+  });
+  replace("requestAnimationFrame", callback => { frames.set(++next, callback); return next; });
+  replace("cancelAnimationFrame", id => frames.delete(id));
+  try {
+    React.render(React.jsx(WorldMap, { phases, selected: 0, onSelect() {} }));
+    assert.equal(frames.size, 1);
+    visibility([{isIntersecting:true}, {isIntersecting:false}]);
+    assert.equal(frames.size, 0);
+    const canvas = React.findAll(n => n.type === "canvas")[0];
+    canvas.props.onKeyDown({key:"+", ctrlKey:true, preventDefault() { assert.fail("browser shortcut"); }});
+    canvas.props.onKeyDown({key:"ArrowUp", preventDefault() {}});
+    assert.equal(frames.size, 0, "interaction while hidden waits for the next visible frame");
+    visibility([{isIntersecting:true}]);
+    visibility([{isIntersecting:true}]);
+    assert.equal(frames.size, 1);
+    React.unmount();
+    assert.equal(disconnected, true);
+    assert.equal(frames.size, 0);
+    visibility([{isIntersecting:true}]);
+    assert.equal(frames.size, 0, "a late observer callback cannot resurrect an unmounted map");
+  } finally {
+    React.unmount();
+    for (const [name, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  }
+});

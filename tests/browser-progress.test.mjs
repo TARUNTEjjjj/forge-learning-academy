@@ -10,7 +10,7 @@ const progressUrl = url(read("../lib/progress.ts"));
 const progress = await import(progressUrl);
 const { createSerialTaskQueue } = await import(url(read("../lib/serial-task-queue.ts")));
 const recordUrl = url(read("../lib/learning-record.ts").replace('"./progress"', JSON.stringify(progressUrl)));
-const { createBrowserProgressRequest, browserProgressRequest, BROWSER_PROGRESS_KEY, BROWSER_RECEIPT_LIMIT } = await import(url(read("../lib/browser-progress.ts").replace('"./progress"', JSON.stringify(progressUrl)).replace('"./learning-record"', JSON.stringify(recordUrl))));
+const { createBrowserProgressRequest, browserProgressRequest, subscribeBrowserProgress, BROWSER_PROGRESS_KEY, BROWSER_RECEIPT_LIMIT } = await import(url(read("../lib/browser-progress.ts").replace('"./progress"', JSON.stringify(progressUrl)).replace('"./learning-record"', JSON.stringify(recordUrl))));
 
 class Storage {
   values = new Map(); writes = 0; readError = null; writeError = null; silentWrites = false; afterWriteReadError = false;
@@ -38,6 +38,58 @@ function fixture(storage = new Storage(), locks = new Locks()) {
 const operation = (fields = {}) => ({ action: "logSession", minutes: 25, note: "Built and tested BFS", revision: 0, operationId: webcrypto.randomUUID(), ...fields });
 const profile = (fields = {}) => operation({ action: "saveProfile", name: "Explorer", weeklyHours: 20, language: "python", ...fields });
 async function body(response, status = 200) { assert.equal(response.status, status); assert.equal(response.headers.get("Cache-Control"), "no-store"); return response.json(); }
+
+test("returning from browser history reloads changes missed while the learner's tab was frozen", async () => {
+  const { request, storage } = fixture();
+  const target = Object.assign(new EventTarget(), { localStorage: storage });
+  const queue = createSerialTaskQueue();
+  const revisions = [];
+  const unsubscribe = subscribeBrowserProgress(async () => {
+    revisions.push((await body(await request("GET"))).revision);
+  }, queue, target);
+  const drain = () => queue(async () => {});
+  const emit = (name, fields) => target.dispatchEvent(Object.assign(new Event(name), fields));
+  await drain();
+  await body(await request("POST", operation()));
+  emit("pageshow", { persisted: false });
+  emit("storage", { key: "other", storageArea: storage });
+  emit("storage", { key: BROWSER_PROGRESS_KEY, storageArea: new Storage() });
+  await drain();
+  assert.deepEqual(revisions, [0]);
+  emit("pageshow", { persisted: true });
+  await drain();
+  assert.deepEqual(revisions, [0, 1]);
+  storage.values.clear();
+  emit("storage", { key: null, storageArea: storage });
+  await drain();
+  assert.deepEqual(revisions, [0, 1, 0]);
+  unsubscribe();
+});
+
+test("tab updates wait for saves, coalesce bursts, and retain a follow-up during an active read", async () => {
+  const target = Object.assign(new EventTarget(), { localStorage: new Storage() });
+  const queue = createSerialTaskQueue();
+  const changed = () => target.dispatchEvent(Object.assign(new Event("storage"), { key: BROWSER_PROGRESS_KEY, storageArea: target.localStorage }));
+  const order = [];
+  const drain = () => queue(async () => {});
+  queue(async () => { order.push("save"); });
+  const unsubscribe = subscribeBrowserProgress(async () => {
+    order.push("start");
+    if (order.length === 2) { changed(); changed(); }
+    await Promise.resolve();
+    order.push("end");
+  }, queue, target);
+  changed(); changed();
+  await drain();
+  await drain();
+  assert.deepEqual(order, ["save", "start", "end", "start", "end"]);
+  changed();
+  unsubscribe();
+  changed();
+  target.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  await drain();
+  assert.equal(order.length, 5);
+});
 
 test("first use proves persistence and a new adapter reads the same origin's saved state", async () => {
   const { request, storage, locks } = fixture();

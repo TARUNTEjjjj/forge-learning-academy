@@ -170,3 +170,39 @@ export async function browserProgressRequest(method: "GET" | "POST", payload?: u
     return await createBrowserProgressRequest({ storage: window.localStorage, locks: navigator.locks })(method, payload);
   } catch (error) { return errorResponse(error); }
 }
+
+/** Keep reads in the save queue. A restored page can have missed changes while frozen. */
+export function subscribeBrowserProgress(
+  refresh: () => Promise<void>,
+  enqueue: (task: () => Promise<void>) => Promise<void>,
+  target: Window = window,
+) {
+  let active = true, queued = false;
+  function schedule() {
+    if (queued || !active) return;
+    queued = true;
+    void enqueue(async () => {
+      // A change during a read still needs one more read, even if several events arrive.
+      queued = false;
+      if (active) await refresh();
+    });
+  }
+  function changed(event: StorageEvent) {
+    if (event.key !== BROWSER_PROGRESS_KEY && event.key !== null) return;
+    try {
+      if (event.storageArea && event.storageArea !== target.localStorage) return;
+    } catch { /* refresh reports blocked storage */ }
+    schedule();
+  }
+  function restored(event: PageTransitionEvent) {
+    if (event.persisted) schedule();
+  }
+  target.addEventListener("storage", changed);
+  target.addEventListener("pageshow", restored);
+  schedule();
+  return () => {
+    active = false;
+    target.removeEventListener("storage", changed);
+    target.removeEventListener("pageshow", restored);
+  };
+}
